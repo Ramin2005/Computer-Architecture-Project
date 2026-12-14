@@ -150,19 +150,6 @@ All instructions are 32-bit wide and use one of the following formats.
 | JAL | J-Type | | rd = PC + 4; PC = PC + imm | |
 | JALR | I-Type | | rd = PC + 4; PC = (rs1 + imm) & ~1 | |
 
-### 3.9 Multiplication and Division Instructions
-
-| Instruction | Format | opcode | funct3 | funct5 | Operation | Description |
-|---|---|---|---|---|---|---|
-| MUL | R-Type | | | | rd = rs1 * rs2 | |
-| MULH | R-Type | | | | rd = High(rs1 * rs2) | |
-| MULHSU | R-Type | | | | rd = High(signed(rs1) * unsigned(rs2)) | |
-| MULHU | R-Type | | | | rd = High(unsigned(rs1) * unsigned(rs2)) | |
-| DIV | R-Type | | | | rd = rs1 / rs2 | Signed division |
-| DIVU | R-Type | | | | rd = rs1 / rs2 | Unsigned division |
-| REM | R-Type | | | | rd = rs1 % rs2 | Signed remainder |
-| REMU | R-Type | | | | rd = rs1 % rs2 | Unsigned remainder |
-
 ---
 
 ## 4. Instruction Operation Details
@@ -222,38 +209,3 @@ imm = {instruction[25:17], instruction[4:0]}
 J-Type:
 imm = instruction[25:0]
 ```
-
----
-
-## 6. ISA Coverage Summary
-
-| Category | Number of Instructions | Supported |
-|---|---:|---|
-| Arithmetic | | |
-| Logical | | |
-| Shift | | |
-| Comparison | | |
-| Load | | |
-| Store | | |
-| Branch | | |
-| Jump | | |
-| Multiplication | | |
-| Division | | |
-| Custom | | |
-| **Total** | | |
-
----
-
-## 7. Custom Instructions
-
-| Instruction | Format | opcode | funct3 | funct5 | Operation | Description |
-|---|---|---|---|---|---|---|
-| | | | | | | |
-
----
-
-## 8. Unsupported Instructions
-
-| Instruction | Original Extension | Reason |
-|---|---|---|
-| | | |
